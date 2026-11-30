@@ -34,15 +34,15 @@
 
 ```mermaid
 flowchart LR
+  USER["브라우저<br/>MapLibre GL JS"] -->|HTTPS| CADDY
   subgraph VM["GCP e2-micro 서버 (1GB, 수집기와 같이 씀)"]
-    EST["추정기<br/>(수집·모델 저장소)"] -->|POST /api/ingest/estimates| API["API<br/>FastAPI"]
+    CADDY["Caddy"] --> STATIC["web/ 정적 파일<br/>가린 CCTV 사진 /cam/"]
+    CADDY -->|/api| API["API<br/>FastAPI"]
     API <--> DB[("PostgreSQL")]
-    CADDY["Caddy<br/>HTTPS"] --> API
-    CADDY --> STATIC["web/ 정적 파일<br/>가린 CCTV 사진 /cam/"]
+    EST["추정기<br/>(수집·모델 저장소)"] -->|추정값 POST| API
   end
-  AK["에어코리아<br/>측정소 실측"] -->|매시 50분| API
-  KAKAO["카카오 로컬"] <-->|검색 중계| API
-  USER["브라우저<br/>MapLibre GL JS"] --> CADDY
+  API -->|매시 50분 조회| AK["에어코리아<br/>측정소 실측"]
+  API -->|검색 중계| KAKAO["카카오 로컬"]
 ```
 
 - 추정기가 회차마다 카메라별 값을 보내면, API가 그 회차의 **1km 격자 456칸**을 IDW로 다시 계산해 저장합니다. 한 회차 값이 몇 번에 나눠 와도 올 때마다 다시 계산합니다
