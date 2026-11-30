@@ -1,6 +1,6 @@
 # server — A 백엔드·DB
 
-할 일·API·계산 규칙은 [AGENTS.md](../AGENTS.md). Python 3.11+ · FastAPI · PostgreSQL · psycopg 3.
+API 약속과 계산 규칙은 [AGENTS.md](../AGENTS.md). Python 3.11+ · FastAPI · PostgreSQL · psycopg 3.
 
 ## 처음 한 번
 
@@ -125,8 +125,6 @@ python airkorea.py      # 결과 요약 출력. 실제 API를 1회(인천·경�
 
 **밤 측정소 프레임**: 매시 수집이 끝나면(`run_hourly(after=night_frame)`) 밤(`sun.py`의 `is_day()`가 false)일 때 값이 있는 가장 최근 정시 실측으로 프레임을 만듭니다. `slot` = `basis_time` = 그 `data_time`, 입력은 그 시각에 PM2.5가 있는 측정소 전부(53곳 중), 보간은 CCTV와 같은 IDW
 
-**이어서 할 일은 [NEXT.md](NEXT.md)**
-
 ## 배포 (2026-10-27, 팀장)
 
 10/29 시연용으로 **CCTV 수집 VM**(`cctv-collector`, GCP e2-micro 1GB, Ubuntu 24.04)에 같이 올렸습니다. 주소 **https://incheon-air.duckdns.org**
@@ -151,6 +149,6 @@ sudo systemctl restart incheon-air-api                                 # server/
 
 - 확인: `curl -s localhost:8001/api/health`, `systemctl status incheon-air-api caddy`
 
-**비교용 새 화면 `/new/` (11/9 리디자인)**: 기존 `/web/`을 그대로 두고 `/srv/incheon-air-new`(`feat/redesign-resend` git worktree)의 `web/`만 Caddy로 내준다. API는 공용이라 프로세스가 늘지 않는다. 고른 뒤에는 `main`에 머지해 `/web/`으로 합치고 worktree와 Caddy의 `/new/` 설정을 지운다. 새 화면은 `/shared/cameras.json`도 읽는다.
+**리디자인 반영 (11/10)**: 11/9 비교용 `/new/`에 띄웠던 리디자인을 #22로 `/web/`에 합쳤다. Caddy는 `/web/*`에 `Cache-Control: no-cache`를 붙이고(옛 파일과 새 파일이 섞이지 않게), `/new/`는 `/web/`으로 넘긴다. 화면은 `/shared/cameras.json`도 읽는다.
 - 수집기와 메모리를 나눠 써서 서버에 무거운 라이브러리를 넣지 않습니다. 수집기가 우선입니다(메모리가 모자라면 API가 먼저 정리됨)
 

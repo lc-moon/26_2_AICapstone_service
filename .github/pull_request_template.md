@@ -1,5 +1,5 @@
 ## 무엇을 했나
-<!-- AGENTS.md 할 일 중 어느 항목인지 -->
+<!-- 무엇을 왜 바꿨는지 -->
 
 ## 확인한 방법
 <!-- 예: shared/mock/ingest_estimates.json을 넣어 frames_latest.json과 값이 같았음 / 화면 캡처 첨부 -->
